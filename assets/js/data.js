@@ -7,7 +7,7 @@ const portfolioData = {
     profile: {
         techName: "SCARFACE",
         techRole: "The Tech Innovator & Digital Explorer",
-        techSubtitle: "CCNA & MCSA Certified | .NET Full Stack Developer | Data Analyst",
+        techSubtitle: "CCNA & MCSA (In Progress) | .NET Full Stack Developer | Data Analyst",
         techBio: "Architecting resilient digital systems, network infrastructures, and full-stack software solutions with engineering rigor and relentless curiosity.",
         
         financeName: "KYROLLOS MELAD",
@@ -60,9 +60,9 @@ const portfolioData = {
             category: "networking",
             persona: "tech",
             title: "CCNA (Routing & Switching)",
-            desc: "Enterprise IPv4/IPv6 subnetting, VLANs, Inter-VLAN routing, OSPF, STP, Access Control Lists (ACLs), NAT/PAT, and Cisco CLI configuration.",
-            level: 95,
-            badge: "Certified",
+            desc: "Currently studying enterprise IPv4/IPv6 subnetting, VLANs, Inter-VLAN routing, OSPF, STP, Access Control Lists (ACLs), NAT/PAT, and Cisco CLI configuration.",
+            level: 58,
+            badge: "In Progress",
             icon: "network"
         },
         {
@@ -70,9 +70,9 @@ const portfolioData = {
             category: "networking",
             persona: "tech",
             title: "MCSA Infrastructure",
-            desc: "Windows Server Administration, Active Directory Domain Services (AD DS), Group Policy Objects (GPO), DNS, DHCP, and Hyper-V virtualization.",
-            level: 90,
-            badge: "Certified",
+            desc: "Currently studying Windows Server administration, Active Directory Domain Services (AD DS), Group Policy Objects (GPO), DNS, DHCP, and Hyper-V virtualization.",
+            level: 55,
+            badge: "In Progress",
             icon: "server"
         },
         
@@ -113,8 +113,8 @@ const portfolioData = {
             persona: "tech",
             title: "Data Analysis (ITIDA / TIEC)",
             desc: "Exploratory data analysis, statistical insights, KPI modeling, automated spreadsheet reporting, and predictive data trends.",
-            level: 94,
-            badge: "Eval: 94% Honors",
+            level: 85,
+            badge: "Workshop Completed",
             icon: "bar-chart"
         },
 
@@ -185,7 +185,7 @@ const portfolioData = {
             id: "cert-itida-data",
             title: "Introduction to Data Analysis Workshop",
             issuer: "ITIDA | TIEC | Creativa Hub",
-            grade: "Distinction (Feb 2024)",
+            grade: "Completed (Feb 2024)",
             persona: "tech",
             desc: "Exploratory data analytics, statistical insights, KPI models, Excel advanced reporting, and data-driven decision making.",
             badgeColor: "cyan"
@@ -268,7 +268,7 @@ const portfolioData = {
             desc: "A comprehensive data analytics dashboard and ledger auditing model for evaluating microfinance and banking transaction datasets. Enables automated variance identification, client loan risk scoring, and monthly financial reporting.",
             stats: [
                 { label: "Accuracy", value: "100% Audit Precision" },
-                { label: "Workshop Score", value: "94% Honors" },
+                { label: "Workshop", value: "ITIDA / TIEC" },
                 { label: "Tooling", value: "Excel / SQL / BI" }
             ]
         },
@@ -331,14 +331,14 @@ const portfolioData = {
             persona: "tech",
             points: [
                 "Completed rigorous technical tracks in C#, ASP.NET MVC, Entity Framework, and SQL database management.",
-                "Achieved 94% distinction in ITIDA / TIEC Data Analysis Workshop, developing actionable reporting models and automated spreadsheets.",
+                "Completed the ITIDA / TIEC Data Analysis Workshop, developing actionable reporting models and automated spreadsheets.",
                 "Constructed enterprise-grade web applications utilizing OOP principles and RESTful endpoints."
             ]
         },
         {
             period: "2021 – 2025",
-            role: "Bachelor of Business & Information Systems (BIS)",
-            company: "Faculty of Commerce & Business Information Systems",
+            role: "Bachelor of Science in Management Information Systems (MIS)",
+            company: "Higher Institute of Management and Information Technology (EST)",
             location: "Egypt",
             type: "Higher Education",
             persona: "fusion",
