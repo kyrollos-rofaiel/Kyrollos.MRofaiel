@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectModal();
     initContactForm();
     initCopyButtons();
+    initDocLightbox();
 });
 
 /* --------------------------------------------------------------------------
@@ -351,7 +352,7 @@ function renderCVContent(type) {
             <div style="margin-bottom:1rem;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
                     <div>
-                        <h3 style="color:#fff; font-size:1.1rem;">Official Accredited Curriculum Vitae</h3>
+                        <h3 style="color:#fff; font-size:1.1rem;">Curriculum Vitae</h3>
                         <span style="font-size:0.78rem; color:#94a3b8; font-family:var(--font-mono);">Source: Kyrollos_Melad_CV.pdf</span>
                     </div>
                     <a href="assets/docs/Kyrollos_Melad_CV.pdf" download="Kyrollos_Melad_CV.pdf" class="btn btn-sm btn-primary-tech">⬇️ Download PDF File</a>
@@ -366,7 +367,7 @@ function renderCVContent(type) {
             <div class="cv-preview-paper">
                 <h2 style="color:var(--tech-cyan); margin-bottom:0.25rem;">SCARFACE (Kyrollos Melad)</h2>
                 <div style="font-family:var(--font-mono); font-size:0.85rem; color:#94a3b8; margin-bottom:0.75rem;">
-                    Full Stack Developer & Network Engineer | CCNA | MCSA | .NET | Data Analysis
+                    Full Stack Developer | CCNA | MCSA | .NET | Data Analysis
                 </div>
                 <div style="font-size:0.82rem; color:#38bdf8; margin-bottom:1rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
                     <span>📞 +201553030325 (WE)</span>
@@ -380,7 +381,7 @@ function renderCVContent(type) {
                 <p style="font-size:0.9rem; color:#cbd5e1; margin-bottom:0.75rem;">
                     • <strong>Networking:</strong> CCNA (Routing, Switching, VLANs, OSPF, ACLs), MCSA (Windows Server, AD DS, DNS, DHCP, GPO).<br>
                     • <strong>Development:</strong> C#, ASP.NET Core MVC, Entity Framework, LINQ, SQL Server, OOP Architecture.<br>
-                    • <strong>Data Analysis:</strong> ITIDA/TIEC 94% Honors, Excel Data Modeling, SQL Query Optimization, KPI Metrics.
+                    • <strong>Data Analysis:</strong> ITIDA/TIEC Data Analysis Workshop, Excel Data Modeling, SQL Query Optimization, KPI Metrics.
                 </p>
 
                 <h4 style="color:#fff; margin-bottom:0.4rem;">Featured Technical Project</h4>
@@ -557,4 +558,46 @@ function showToast(message) {
     toastTimeout = setTimeout(() => {
         toast.classList.remove('show');
     }, 3800);
+}
+
+/* --------------------------------------------------------------------------
+   9. CERTIFICATE DOCUMENT LIGHTBOX
+   -------------------------------------------------------------------------- */
+function initDocLightbox() {
+    const cards = document.querySelectorAll('.doc-card');
+    const box = document.getElementById('doc-lightbox');
+    if (!cards.length || !box) return;
+
+    const img = document.getElementById('doc-lightbox-img');
+    const caption = document.getElementById('doc-lightbox-caption');
+
+    const open = (href, title) => {
+        img.src = href;
+        img.alt = title || 'Certificate document';
+        caption.textContent = title || '';
+        box.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    };
+
+    const close = () => {
+        box.classList.remove('active');
+        document.body.style.overflow = '';
+        img.src = '';
+    };
+
+    cards.forEach(card => {
+        card.addEventListener('click', (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+            event.preventDefault();
+            open(card.getAttribute('href'), card.getAttribute('data-doc-title'));
+        });
+    });
+
+    box.addEventListener('click', (event) => {
+        if (event.target === box || event.target.closest('#doc-lightbox-close')) close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && box.classList.contains('active')) close();
+    });
 }

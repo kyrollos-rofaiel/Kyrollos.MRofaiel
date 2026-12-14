@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectModal();
     initContactForm();
     initCopyButtons();
+    initDocLightbox();
 });
 
 /* --------------------------------------------------------------------------
@@ -557,4 +558,46 @@ function showToast(message) {
     toastTimeout = setTimeout(() => {
         toast.classList.remove('show');
     }, 3800);
+}
+
+/* --------------------------------------------------------------------------
+   9. CERTIFICATE DOCUMENT LIGHTBOX
+   -------------------------------------------------------------------------- */
+function initDocLightbox() {
+    const cards = document.querySelectorAll('.doc-card');
+    const box = document.getElementById('doc-lightbox');
+    if (!cards.length || !box) return;
+
+    const img = document.getElementById('doc-lightbox-img');
+    const caption = document.getElementById('doc-lightbox-caption');
+
+    const open = (href, title) => {
+        img.src = href;
+        img.alt = title || 'Certificate document';
+        caption.textContent = title || '';
+        box.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    };
+
+    const close = () => {
+        box.classList.remove('active');
+        document.body.style.overflow = '';
+        img.src = '';
+    };
+
+    cards.forEach(card => {
+        card.addEventListener('click', (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+            event.preventDefault();
+            open(card.getAttribute('href'), card.getAttribute('data-doc-title'));
+        });
+    });
+
+    box.addEventListener('click', (event) => {
+        if (event.target === box || event.target.closest('#doc-lightbox-close')) close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && box.classList.contains('active')) close();
+    });
 }

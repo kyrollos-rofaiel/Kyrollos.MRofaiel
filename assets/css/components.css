@@ -1717,3 +1717,217 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* --------------------------------------------------------------------------
+   11. PERSONALITY BAND & CERTIFICATE DOCUMENT GALLERY
+   -------------------------------------------------------------------------- */
+.beyond-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.beyond-card {
+    position: relative;
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--bg-card);
+    transition: var(--transition-fast);
+}
+
+.beyond-card:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    box-shadow: var(--shadow-md);
+}
+
+.beyond-card {
+    height: 560px;
+}
+
+.beyond-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.beyond-card-art img {
+    object-fit: contain;
+    background: #0b1120;
+}
+
+.beyond-card figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2rem 1.25rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #e2e8f0;
+    background: linear-gradient(to top, rgba(6, 9, 19, 0.92), rgba(6, 9, 19, 0));
+}
+
+.doc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+}
+
+.doc-card {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg, rgba(16, 24, 44, 0.9) 0%, rgba(10, 15, 28, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-fast);
+}
+
+.doc-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 242, 254, 0.35);
+    box-shadow: var(--shadow-md);
+}
+
+.doc-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #0b1120;
+}
+
+.doc-card.is-portrait img {
+    object-fit: contain;
+}
+
+.doc-meta {
+    padding: 1rem 1.1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.doc-meta h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.doc-meta span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.doc-meta .doc-open {
+    margin-top: 0.45rem;
+    color: var(--tech-cyan);
+    letter-spacing: 0.04em;
+}
+
+.doc-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(4, 7, 15, 0.94);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+}
+
+.doc-lightbox.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.doc-lightbox img {
+    max-width: 100%;
+    max-height: 86vh;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    background: #0b1120;
+}
+
+.doc-lightbox-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(15, 23, 42, 0.9);
+    color: #fff;
+    font-size: 1.05rem;
+    cursor: pointer;
+}
+
+.doc-lightbox-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1.1rem;
+    padding: 0 1.25rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: #cbd5e1;
+}
+
+@media (max-width: 900px) {
+    .beyond-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .beyond-card {
+        height: 420px;
+    }
+
+    .beyond-card-art {
+        height: 520px;
+    }
+}
+
+@media (max-width: 600px) {
+    .doc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+    }
+
+    .doc-meta {
+        padding: 0.75rem 0.8rem 0.9rem;
+    }
+
+    .doc-meta h4 {
+        font-size: 0.84rem;
+    }
+
+    .doc-meta span {
+        font-size: 0.66rem;
+    }
+
+    .doc-lightbox {
+        padding: 0.75rem;
+    }
+
+    .doc-lightbox-caption {
+        font-size: 0.68rem;
+        bottom: 0.5rem;
+    }
+}
