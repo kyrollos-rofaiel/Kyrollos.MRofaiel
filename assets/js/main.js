@@ -351,7 +351,7 @@ function renderCVContent(type) {
             <div style="margin-bottom:1rem;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
                     <div>
-                        <h3 style="color:#fff; font-size:1.1rem;">Official Accredited Curriculum Vitae</h3>
+                        <h3 style="color:#fff; font-size:1.1rem;">Curriculum Vitae</h3>
                         <span style="font-size:0.78rem; color:#94a3b8; font-family:var(--font-mono);">Source: Kyrollos_Melad_CV.pdf</span>
                     </div>
                     <a href="assets/docs/Kyrollos_Melad_CV.pdf" download="Kyrollos_Melad_CV.pdf" class="btn btn-sm btn-primary-tech">⬇️ Download PDF File</a>
@@ -366,7 +366,7 @@ function renderCVContent(type) {
             <div class="cv-preview-paper">
                 <h2 style="color:var(--tech-cyan); margin-bottom:0.25rem;">SCARFACE (Kyrollos Melad)</h2>
                 <div style="font-family:var(--font-mono); font-size:0.85rem; color:#94a3b8; margin-bottom:0.75rem;">
-                    Full Stack Developer & Network Engineer | CCNA | MCSA | .NET | Data Analysis
+                    Full Stack Developer | CCNA | MCSA | .NET | Data Analysis
                 </div>
                 <div style="font-size:0.82rem; color:#38bdf8; margin-bottom:1rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
                     <span>📞 +201553030325 (WE)</span>
@@ -380,7 +380,7 @@ function renderCVContent(type) {
                 <p style="font-size:0.9rem; color:#cbd5e1; margin-bottom:0.75rem;">
                     • <strong>Networking:</strong> CCNA (Routing, Switching, VLANs, OSPF, ACLs), MCSA (Windows Server, AD DS, DNS, DHCP, GPO).<br>
                     • <strong>Development:</strong> C#, ASP.NET Core MVC, Entity Framework, LINQ, SQL Server, OOP Architecture.<br>
-                    • <strong>Data Analysis:</strong> ITIDA/TIEC 94% Honors, Excel Data Modeling, SQL Query Optimization, KPI Metrics.
+                    • <strong>Data Analysis:</strong> ITIDA/TIEC Data Analysis Workshop, Excel Data Modeling, SQL Query Optimization, KPI Metrics.
                 </p>
 
                 <h4 style="color:#fff; margin-bottom:0.4rem;">Featured Technical Project</h4>
