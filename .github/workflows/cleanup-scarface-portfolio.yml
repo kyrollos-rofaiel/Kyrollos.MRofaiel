@@ -1,0 +1,27 @@
+name: cleanup-scarface-portfolio
+on:
+  push:
+    paths:
+      - '.github/workflows/cleanup-scarface-portfolio.yml'
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove old scarface portfolio page and its unused assets
+        run: |
+          git config user.name "kyrollos-rofaiel"
+          git config user.email "kyrollosmelad02@gmail.com"
+          rm -rf scarface-portfolio
+          rm -f assets/css/components.css assets/css/style.css
+          rm -f assets/js/data.js assets/js/main.js
+          rm -f assets/images/avatar-kyrollos.png assets/images/avatar-scarface.png
+          rm -f assets/images/hero-split-banner.png assets/images/kyrollos-lifestyle.jpg
+          rm -f assets/images/project-banking-analysis.png assets/images/project-kfilme.png
+          rm -f assets/images/project-operations.png assets/images/project-tanmeyah.png
+          rm -f assets/images/scarface-signature.png assets/images/scarface-signature-alt.png
+          git add -A
+          git commit -m "Remove old scarface portfolio page and unused assets from that version"
+          git push
